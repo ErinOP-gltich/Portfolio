@@ -128,7 +128,7 @@ HTML, CSS (grid, custom properties, `@property`, `:has()`, print styles) and van
 | University | [aman.24bce7313@vitapstudent.ac.in](mailto:aman.24bce7313@vitapstudent.ac.in) |
 | Phone | [+91 80119 24517](tel:+918011924517) |
 | GitHub | [@ErinOP-gltich](https://github.com/ErinOP-gltich) |
-| LinkedIn | Coming soon |
+| LinkedIn | [aman-goswami-09051934a](https://www.linkedin.com/in/aman-goswami-09051934a/) |
 
 ## License
 
