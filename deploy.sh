@@ -6,7 +6,7 @@
 set -e
 cd "$(dirname "$0")"
 tmp=$(mktemp -d)
-cp index.html Aman-Goswami-Resume.pdf "$tmp/"
+cp index.html Aman-Goswami-Resume.pdf og.png "$tmp/"
 node scale.mjs "$tmp/index.html"
 [ "$1" = "build" ] && { echo "built in $tmp (not deployed)"; exit 0; }
 npx wrangler pages deploy "$tmp" --project-name aman-goswami --branch main
