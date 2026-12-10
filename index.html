@@ -836,6 +836,11 @@ html.lite .grain{display:none}
 .theme-menu button.active{color:var(--accent)}
 @media (max-width:900px){ .dock{right:14px; bottom:14px; width:auto; padding:0; border:0; background:none; backdrop-filter:none} .meters, .dock-pin{display:none} .theme-button{background:var(--bg-2)} .theme-menu{left:auto; right:0; width:190px; bottom:calc(100% + 6px)} }
 @media print{ .dock{display:none} }
+
+/* no backdrop blur anywhere: it re-blurs the page under fixed bars on every scrolled frame */
+*, *::before, *::after{backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
+.nav{background:color-mix(in srgb, var(--bg) 94%, transparent)}
+.dock{background:color-mix(in srgb, var(--bg) 96%, transparent)}
 </style>
 </head>
 <body>
@@ -1365,7 +1370,7 @@ $('#cmdOpen').textContent = CK; document.querySelectorAll('.ck').forEach(k => k.
     last = now;
   };
   let drawn = 0;
-  const frame = now => { if (!run || reduce) return; if (now - drawn > 32){ drawn = now; draw(now); } raf = requestAnimationFrame(frame); };
+  const frame = now => { if (!run || reduce) return; if (now - drawn > 32 && now - lastScroll > 140){ drawn = now; draw(now); } raf = requestAnimationFrame(frame); };
   new ResizeObserver(resize).observe(cv);
   document.fonts?.ready.then(() => resize(true));              // redraw the glyph sheet once Geist Mono has loaded
   addEventListener('themechange', () => resize(true));
@@ -1383,7 +1388,7 @@ const smooth = (() => {
       if ((o === 'auto' || o === 'scroll') && el.scrollHeight > el.clientHeight + 1 && (dy < 0 ? el.scrollTop > 0 : el.scrollTop + el.clientHeight < el.scrollHeight - 1)) return true;
     }
   };
-  if (fine && !reduce) addEventListener('wheel', e => {
+  if (false) addEventListener('wheel', e => {   // off: native scrolling is smoother on every laptop
     const notched = e.deltaMode === 1 || (Math.abs(e.deltaY) >= 40 && Number.isInteger(e.deltaY));   // a mouse wheel; trackpads send small, fractional steps
     if (!notched || e.ctrlKey || Math.abs(e.deltaX) > Math.abs(e.deltaY) || document.body.classList.contains('locked') || document.querySelector('dialog[open]') || inner(e.target, e.deltaY)) return;
     e.preventDefault();
@@ -2561,7 +2566,7 @@ watch();
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
   let drawn = 0;
-  const loop = now => { raf = 0; if (!on) return; if (now - drawn > 30){ drawn = now; frame(now); } if (!reduce) raf = requestAnimationFrame(loop); };
+  const loop = now => { raf = 0; if (!on) return; if (now - drawn > 30 && now - lastScroll > 140){ drawn = now; frame(now); } if (!reduce) raf = requestAnimationFrame(loop); };
   const kick = () => { if (on && !raf) raf = requestAnimationFrame(loop); };
   addEventListener('pointermove', e => { b.tx = e.clientX / innerWidth * 2 - 1; b.ty = -(e.clientY / innerHeight * 2 - 1); if (!b.inside){ b.x = b.tx; b.y = b.ty; b.inside = true; } }, {passive:true});
   document.documentElement.addEventListener('pointerleave', () => { b.inside = false; });
