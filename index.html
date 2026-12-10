@@ -397,6 +397,46 @@ h1 .thin{font-weight:300; color:var(--dim)}
 .ping strong{font:500 1.25rem var(--mono); min-width:6.5ch; text-align:right; letter-spacing:-.03em}
 .ping strong small{font-size:.66rem; color:var(--dimmer); margin-left:3px}
 .ping.off{border-style:dashed}
+/* ---------- github ---------- */
+.gh{display:grid; grid-template-columns:repeat(12, minmax(0,1fr)); gap:16px; margin-top:44px}
+.ghc{grid-column:span 6; border:1px solid var(--line); border-radius:var(--r-lg); padding:22px; background:var(--panel); display:grid; gap:14px; align-content:start; min-width:0}
+.ghc.w12{grid-column:1/-1} .ghc.w8{grid-column:span 8} .ghc.w4{grid-column:span 4}
+.ghc h3{font:500 .72rem var(--mono); letter-spacing:.14em; text-transform:uppercase; color:var(--dimmer)}
+.gh-head{display:flex; align-items:center; gap:14px; flex-wrap:wrap}
+.gh-head img{width:44px; height:44px; border-radius:50%; filter:grayscale(1); border:1px solid var(--line-hi)}
+.gh-head b{font-size:2.2rem; font-weight:600; letter-spacing:-.05em; line-height:1}
+.gh-head small{color:var(--dimmer); font:400 .74rem var(--mono); margin-left:auto}
+.heat{display:grid; grid-auto-flow:column; grid-template-rows:repeat(7, auto); grid-auto-columns:minmax(9px, 1fr); gap:3px; overflow-x:auto; padding-bottom:4px}
+.heat i{aspect-ratio:1}
+.heat i, .heat-key i{border-radius:3px; background:color-mix(in srgb, var(--txt) 6%, transparent)}
+:is(.heat, .heat-key) i[data-l="1"]{background:color-mix(in srgb, var(--txt) 28%, transparent)} :is(.heat, .heat-key) i[data-l="2"]{background:color-mix(in srgb, var(--txt) 50%, transparent)} :is(.heat, .heat-key) i[data-l="3"]{background:color-mix(in srgb, var(--txt) 75%, transparent)} :is(.heat, .heat-key) i[data-l="4"]{background:var(--txt)}
+.heat-key{display:flex; align-items:center; gap:4px; font:400 .7rem var(--mono); color:var(--dimmer)}
+.heat-key i{width:11px; height:11px}
+.kv4{display:grid; grid-template-columns:repeat(4,1fr); gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--r); overflow:hidden}
+.kv4 div{background:var(--bg-2); padding:16px 18px; display:grid; gap:4px}
+.kv4 dt{font:400 .7rem var(--mono); letter-spacing:.1em; text-transform:uppercase; color:var(--dimmer)}
+.kv4 dd{margin:0; font-size:1.5rem; font-weight:600; letter-spacing:-.04em}
+.kv4 dd small{display:block; font:400 .74rem var(--sans); color:var(--dimmer); letter-spacing:0}
+.vbars{display:flex; align-items:flex-end; gap:6px; height:130px}
+.vbars div{flex:1; display:flex; flex-direction:column; justify-content:flex-end; align-items:center; gap:6px; height:100%}
+.vbars i{width:100%; max-width:30px; height:var(--h); min-height:2px; border-radius:5px 5px 2px 2px; background:linear-gradient(var(--txt), color-mix(in srgb, var(--txt) 25%, transparent)); transform-origin:bottom; transform:scaleY(0); transition:transform 1.2s var(--ease)}
+.gh.in .vbars i, .vbars.in i{transform:none}
+.vbars span{font:400 .64rem var(--mono); color:var(--dimmer)}
+.hbars{display:grid; gap:10px}
+.hbars div{display:grid; grid-template-columns:minmax(0,9ch) 1fr auto; gap:12px; align-items:center; font-size:.88rem}
+.hbars span{color:var(--dim); overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.hbars i{height:8px; border-radius:4px; background:color-mix(in srgb, var(--txt) 8%, transparent); overflow:hidden}
+.hbars i::before{content:""; display:block; height:100%; width:var(--w); background:var(--txt); border-radius:inherit}
+.hbars b{font:500 .78rem var(--mono)}
+.feed{list-style:none; margin:0; padding:0; display:grid; gap:2px}
+.feed li{display:flex; justify-content:space-between; gap:14px; padding:9px 0; border-bottom:1px solid var(--line); font-size:.9rem}
+.feed li:last-child{border:0}
+.feed time{color:var(--dimmer); font:400 .74rem var(--mono); white-space:nowrap}
+.gh details summary{cursor:pointer; color:var(--dim); font-size:.86rem}
+.gh table{width:100%; border-collapse:collapse; margin-top:10px; font:400 .82rem var(--mono)}
+.gh td, .gh th{padding:6px 8px; border-bottom:1px solid var(--line); text-align:left}
+.gh-src{grid-column:1/-1; font:400 .72rem var(--mono); color:var(--dimmer)}
+
 /* ---------- certs ---------- */
 .cert-row{display:flex; flex-wrap:wrap; gap:10px; align-items:center; margin-bottom:26px}
 .cert{border:1px solid var(--line); background:transparent; color:var(--dim); border-radius:14px; padding:12px 18px; cursor:pointer; font:inherit; text-align:left; display:flex; align-items:center; gap:14px; transition:.35s}
@@ -701,6 +741,8 @@ dialog[open]{animation:pop .3s var(--ease)}
   .job{grid-template-columns:minmax(0,1fr) auto; gap:18px 20px; padding:26px 2px} .job .trk{grid-column:1/-1; grid-row:2} .job .pct{align-self:start; font-size:1.4rem}
   .sk-row{grid-template-columns:1fr; gap:10px} .sk-row .lv{padding-top:0}
   .comp{--lo:100px} .comp-stage{border-right:0; border-bottom:1px solid var(--line)}
+  .ghc, .ghc.w8, .ghc.w4{grid-column:1/-1}
+  .kv4{grid-template-columns:1fr 1fr}
   .ping svg{width:70px}
   .skills-top{grid-template-columns:1fr}
   .strip{grid-template-columns:1fr 1fr}
@@ -858,7 +900,7 @@ html.lite .grain{display:none}
       </div>
     </div>
     <nav class="nav-links" aria-label="Sections">
-      <a href="#work" data-for="tech">Work</a><a href="#building" data-for="tech">Now</a><a href="#skills" data-for="tech">Skills</a><a href="#security" data-for="tech">Lab</a><a href="#live" data-for="tech">Live</a><a href="#craft" data-for="creative">Craft</a><a href="#about" data-for="creative">About</a><a href="#/notes">Notes</a><a href="#/resume">Résumé</a>
+      <a href="#work" data-for="tech">Work</a><a href="#building" data-for="tech">Now</a><a href="#skills" data-for="tech">Skills</a><a href="#security" data-for="tech">Lab</a><a href="#live" data-for="tech">Live</a><a href="#github" data-for="tech">GitHub</a><a href="#craft" data-for="creative">Craft</a><a href="#about" data-for="creative">About</a><a href="#/notes">Notes</a><a href="#/resume">Résumé</a>
     </nav>
     <div class="nav-act">
       <button class="ib" id="cmdOpen" type="button" aria-label="Open command palette">Ctrl K</button>
@@ -1147,6 +1189,15 @@ html.lite .grain{display:none}
   </div>
 </section>
 
+<!-- GITHUB -->
+<section id="github">
+  <div class="wrap">
+    <p class="eyebrow n rv">GitHub</p>
+    <h2 class="rv">My GitHub, <em class="s">live.</em></h2>
+    <p class="lede rv d1">Pulled from GitHub’s public data in your browser, so every square and number matches the profile. Most lab work lives in private repos, so this is the quieter, public half.</p>
+    <div class="gh" id="gh"><p class="dim">Loading from GitHub…</p></div>
+  </div>
+</section>
 </div>
 
 <div data-panel="creative" hidden>
@@ -1472,7 +1523,7 @@ const spy = new IntersectionObserver(es => es.forEach(e => {
   if (!e.isIntersecting) return;
   navLinks.forEach(a => a.classList.toggle('on', a.getAttribute('href') === '#' + e.target.id));
 }), {rootMargin:'-45% 0px -50% 0px'});
-['work','building','skills','security','toolbox','live','craft','about'].forEach(id => spy.observe(document.getElementById(id)));
+['work','building','skills','security','toolbox','live','github','craft','about'].forEach(id => spy.observe(document.getElementById(id)));
 
 /* ---------- two-way mode: technical <-> creative ---------- */
 const modeBtns = [...document.querySelectorAll('[data-mode]')].filter(b => b.tagName === 'BUTTON');
@@ -2658,7 +2709,7 @@ const KB = [
   {k:['bioinfo','bioinfoaus','php','migration','rework','express','node'], a:'bioinfoaus.ac.in is Assam University’s Bioinformatics and Computational Biology Centre portal, built years ago in PHP. I am moving it to Node.js and Express with a modern interface, keeping every old .php address working. The redesigned site and the Express server are built, every old .php address redirects, and the contact form works; DiaBank is next, once the MySQL dump arrives.'},
   {k:['building now','working on','currently','in progress','right now','progress','bench'], a:'Right now: building Clearance, my iOS to-do app, in SwiftUI; designing PCBL’s move from Supabase to Cloudflare; updating Notchie; the MCML lab website (waiting for its domain); and porting the bioinfoaus.ac.in rework, alongside CCNA (three of six domains done) and Security+. The Building now section shows exactly which stage each one is in.'},
   {k:['network','routing','router','nas','localhost','self host','home lab','homelab','port forward'], a:'Recently learned in depth: configuring routers, static and dynamic routing, NAT and port forwarding, hosting services on localhost and the LAN, and setting up a NAS with network shares. It sits on top of the CCNA work and the Packet Tracer campus lab you can spin in 3D in the Lab section.'},
-  {k:['github','repos','commits','contributions','open source'], a:'My GitHub is <a href="https://github.com/ErinOP-gltich" target="_blank" rel="noopener">@ErinOP-gltich</a>. Most lab work lives in private repos, so the public profile is quieter than the real work.'},
+  {k:['github','repos','commits','contributions','open source'], a:'My GitHub is <a href="https://github.com/ErinOP-gltich" target="_blank" rel="noopener">@ErinOP-gltich</a>. The GitHub section on this page pulls it live: contributions, languages and recent activity. Most lab work lives in private repos, so the public graph is quieter than the real one.'},
   {k:['notes','blog','writing','article','articles','write'], a:'I write short notes on what I build and learn: three on work in progress (Clearance, the MCML site, CCNA), plus the PCBL site, the lab inventory, the bioinfoaus.ac.in migration, recon in a home lab, reading email headers, DopeToken, SHA-256 by hand and how ACLs decide. <a href="#/notes">Read the notes</a>.'},
   {k:['resume','cv','résumé','pdf'], a:'Here it is: <a href="#/resume">the résumé page</a>, with a PDF download and a print button.'},
   {k:['dopetoken','token','erc20','erc 20','solidity','ethereum'], a:'DopeToken is an ERC-20 token on the Sepolia testnet, built on OpenZeppelin and deployed with Hardhat, with tests for transfer, approve and transferFrom and a small dApp for balances and transfers. Testnet only, no real value.'},
@@ -2692,7 +2743,7 @@ const CMD = [
   {t:'Open the résumé', ic:'CV', run:() => location.hash = '#/resume'},
   {t:'Read the notes', ic:'✎', run:() => location.hash = '#/notes'},
   ...NOTES.map(n => ({t:n.title, ic:'✎', sub:'Note', run:() => location.hash = '#/notes/' + n.slug})),
-  ...['work','building','skills','security','toolbox','live','craft','about','experience','contact'].map(id => ({t:'Go to ' + id[0].toUpperCase() + id.slice(1), ic:'#', run:() => location.hash = '#' + id})),
+  ...['work','building','skills','security','toolbox','live','github','craft','about','experience','contact'].map(id => ({t:'Go to ' + id[0].toUpperCase() + id.slice(1), ic:'#', run:() => location.hash = '#' + id})),
   ...projects.map(p => ({t:p.title, ic:'▸', sub:'Project', run:() => openProject(p.id)})),
   {t:'Copy personal email', ic:'@', run:() => { navigator.clipboard.writeText('amanopp0690@gmail.com'); showToast('Copied amanopp0690@gmail.com'); }},
   {t:'Call +91 80119 24517', ic:'☎', run:() => location.href = 'tel:+918011924517'},
@@ -3161,6 +3212,50 @@ setPacket(PRESETS[0]);
   new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting){ round(); timer = setInterval(round, 5000); } }, {rootMargin:'100px'}).observe(list);
 })();
 
+/* ---------- GitHub, live: public API + the public contribution calendar ---------- */
+(() => {
+  const U = 'ErinOP-gltich', box = $('#gh'), KEY = 'gh-live-v1', fmt = new Intl.RelativeTimeFormat('en', {numeric:'auto'});
+  const ago = t => { const s = (t - Date.now()) / 1000, a = Math.abs(s); return a < 60 ? 'just now' : a < 3600 ? fmt.format(Math.round(s / 60), 'minute') : a < 86400 ? fmt.format(Math.round(s / 3600), 'hour') : fmt.format(Math.round(s / 86400), 'day'); };
+  const get = url => fetch(url).then(r => r.ok ? r.json() : Promise.reject(r.status));
+  const read = () => { try { return JSON.parse(localStorage.getItem(KEY)); } catch { return null; } };
+  async function load(){
+    const old = read();
+    if (old && Date.now() - old.t < 30 * 60e3) return old;
+    const [user, repos, events, cal] = await Promise.allSettled([get(`https://api.github.com/users/${U}`), get(`https://api.github.com/users/${U}/repos?per_page=100&sort=pushed`), get(`https://api.github.com/users/${U}/events/public?per_page=100`), get(`https://github-contributions-api.jogruber.de/v4/${U}?y=last`)]);
+    if ([user, repos, events, cal].every(x => x.status === 'rejected')) return old;
+    const d = {t:Date.now(),
+      user: user.value && {avatar:user.value.avatar_url, repos:user.value.public_repos, followers:user.value.followers},
+      repos: repos.value && repos.value.filter(r => !r.fork).map(r => ({n:r.name, l:r.language})),
+      events: events.value && events.value.map(e => ({type:e.type, repo:e.repo.name.split('/')[1], at:e.created_at, size:e.payload?.size || e.payload?.commits?.length || 0, ref:e.payload?.ref_type, action:e.payload?.action, num:e.payload?.number})),
+      cal: cal.value && cal.value.contributions.map(c => [c.date, c.count, c.level])};
+    const merged = old ? Object.fromEntries(Object.entries(d).map(([k, v]) => [k, v ?? old[k]])) : d;
+    try { localStorage.setItem(KEY, JSON.stringify(merged)); } catch {}
+    return merged;
+  }
+  const bars = (items, cls) => `<div class="vbars ${cls || ''}">${items.map(([lab, v, max]) => `<div><i style="--h:${Math.max(2, v / Math.max(1, max) * 100)}%" title="${v}"></i><span>${lab}</span></div>`).join('')}</div>`;
+  const say = e => ({PushEvent:`Pushed ${e.size} commit${e.size === 1 ? '' : 's'} to ${e.repo}`, CreateEvent:e.ref === 'repository' ? `Created repository ${e.repo}` : `Created a ${e.ref} in ${e.repo}`, ForkEvent:`Forked ${e.repo}`, WatchEvent:`Starred ${e.repo}`,
+    PullRequestEvent:`${e.action === 'closed' ? 'Closed' : 'Opened'} PR #${e.num} in ${e.repo}`, IssuesEvent:`${e.action === 'closed' ? 'Closed' : 'Opened'} an issue in ${e.repo}`, PublicEvent:`Made ${e.repo} public`, ReleaseEvent:`Published a release of ${e.repo}`, DeleteEvent:`Deleted a ${e.ref} in ${e.repo}`})[e.type] || `${e.type.replace('Event', '')} in ${e.repo}`;
+  function render(d){
+    if (!d){ box.innerHTML = `<p class="dim">GitHub did not answer (offline, or the hourly API limit). The profile is one click away: <a href="https://github.com/${U}" target="_blank" rel="noopener">github.com/${U}</a>.</p>`; return; }
+    const out = [];
+    const cal = d.cal || [], total = cal.reduce((a, c) => a + c[1], 0);
+    if (cal.length){
+      const lead = new Date(cal[0][0] + 'T12:00').getDay();
+      out.push(`<div class="ghc w12"><div class="gh-head">${d.user ? `<img src="${d.user.avatar}" alt="" width="44" height="44" loading="lazy">` : ''}<div><a href="https://github.com/${U}" target="_blank" rel="noopener" class="mono dim">@${U}</a><br><b>${total}</b> <span class="dim">contributions in the last year</span></div><small>Last synced ${ago(d.t)}</small></div>
+        <div class="heat" role="img" aria-label="${total} contributions in the last year">${'<i style="visibility:hidden"></i>'.repeat(lead)}${cal.map(([day, n, l]) => `<i data-l="${l}" title="${n} on ${day}"></i>`).join('')}</div>
+        <div class="heat-key">Less ${[0, 1, 2, 3, 4].map(l => `<i data-l="${l}"></i>`).join('')} More</div></div>`);
+    }
+    if (d.repos?.length){
+      const c = {}; d.repos.forEach(r => r.l && (c[r.l] = (c[r.l] || 0) + 1));
+      const n = Object.values(c).reduce((a, b) => a + b, 0), langs = Object.entries(c).sort((a, b) => b[1] - a[1]).slice(0, 6);
+      out.push(`<div class="ghc w12"><h3>Languages in my public repos</h3><div class="hbars">${langs.map(([l, k]) => `<div><span>${l}</span><i style="--w:${k / n * 100}%"></i><b>${Math.round(k / n * 100)}%</b></div>`).join('')}</div><p class="dim" style="font-size:.84rem">Each repo counted once, by its main language, so big vendored files don’t skew it.</p></div>`);
+    }
+    out.push(`<p class="gh-src">Profile and repos from api.github.com; the contribution calendar from github-contributions-api.jogruber.de, which reads the public profile. Cached in this browser for 30 minutes.</p>`);
+    box.innerHTML = out.join('');
+    requestAnimationFrame(() => box.querySelectorAll('.vbars').forEach(b => b.classList.add('in')));
+  }
+  new IntersectionObserver(([e], o) => { if (!e.isIntersecting) return; o.disconnect(); load().then(render, () => render(read())); }, {rootMargin:'300px'}).observe(box);
+})();
 
 /* ---------- say hello: hand the message to the visitor's own mail app ---------- */
 $('#hello').addEventListener('submit', e => {
@@ -3218,7 +3313,7 @@ const tint = t => t.replace(/\b(open)\b/g, '<span class="ok">$1</span>').replace
 })();
 
 const term = $('#term'), tOut = $('#termOut'), tIn = $('#termIn'), tBody = $('#termBody');
-const SECTIONS = ['work','building','skills','security','toolbox','live','craft','about','experience','contact'];
+const SECTIONS = ['work','building','skills','security','toolbox','live','github','craft','about','experience','contact'];
 const hist = []; let hi = 0, lastFocus;
 const print = h => { const d = document.createElement('div'); d.className = 'ln'; d.innerHTML = h; tOut.appendChild(d); tBody.scrollTop = tBody.scrollHeight; };
 const bar = lv => ({solid:'<span class="ok">███</span>', working:'<span class="y">██</span>░', learning:'<span class="m">█</span>░░'})[lv];

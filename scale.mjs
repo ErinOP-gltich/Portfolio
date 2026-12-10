@@ -6,7 +6,7 @@
 //   node scale.mjs first.css more.css ...      or      node scale.mjs page.html   (only its <style> blocks)
 import { readFileSync, writeFileSync } from 'node:fs';
 
-const ROOT = '\n/* scale.mjs: the page grows past 1600 px wide */\n:root{--px:max(1px,.0625vw)}html{font-size:max(100%,1vw)}\n';
+const ROOT = '\n/* scale.mjs: the page at 90%, growing past 1600 px wide */\n:root{--px:max(.9px,.05625vw)}html{font-size:max(90%,.9vw)}\n';
 
 function scale(css) {
   let out = '', i = 0;
