@@ -51,7 +51,7 @@ a{color:inherit; text-decoration:none}
 h1,h2,h3,h4{margin:0; font-weight:600; letter-spacing:-.045em; line-height:1.02}
 h1{font-size:clamp(2.6rem, min(7.4vw, 12.5vh), 6.6rem); font-weight:650; letter-spacing:-.055em; line-height:.98}
 .s{font-family:var(--serif); font-style:italic; font-weight:400; font-size:1.08em; letter-spacing:-.015em; padding-right:.05em}
-.gt{background:var(--grad); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent; animation:gt 7s linear infinite}
+.gt{background:var(--grad); background-size:300% 100%; -webkit-background-clip:text; background-clip:text; color:transparent}
 @keyframes gt{to{background-position:300% 0}}
 kbd{font:500 .82em var(--mono); border:1px solid var(--line-hi); border-radius:6px; padding:1px 6px; background:var(--panel)}
 h2{font-size:clamp(2rem, 5vw, 3.6rem)}
@@ -267,7 +267,7 @@ h1 .thin{font-weight:300; color:var(--dim)}
 .wk-stage.swap > :nth-child(2){animation-delay:.03s} .wk-stage.swap > :nth-child(3){animation-delay:.06s} .wk-stage.swap > :nth-child(n+4){animation-delay:.09s}
 @keyframes wkin{from{opacity:0; transform:translateY(12px)}}
 .wk-list{list-style:none; margin:0; padding:0; border-top:1px solid var(--line)}
-.wk-row{display:grid; grid-template-columns:2.6em minmax(0,1fr) auto; gap:5px 16px; align-items:baseline; width:100%; padding:19px 8px; background:none; border:0; border-bottom:1px solid var(--line); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:opacity .35s, padding .5s var(--ease), background .4s}
+.wk-row{display:grid; grid-template-columns:2.6em minmax(0,1fr) auto; gap:5px 16px; align-items:baseline; width:100%; padding:19px 8px; background:none; border:0; border-bottom:1px solid var(--line); color:inherit; font:inherit; text-align:left; cursor:pointer; transition:opacity .35s, background .4s}
 .wk-row .n{font:500 .72rem var(--mono); color:var(--dimmer); transition:color .3s}
 .wk-row .t{font-size:clamp(1.15rem,1.75vw,1.5rem); font-weight:650; letter-spacing:-.025em; line-height:1.15}
 .wk-row .t small{display:block; margin-top:5px; font:500 .68rem var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--dimmer)}
@@ -275,7 +275,9 @@ h1 .thin{font-weight:300; color:var(--dim)}
 .wk-row .u{grid-column:2 / -1; font-size:.86rem; color:var(--dim); line-height:1.45}
 .wk-row .u time{font:500 .66rem var(--mono); letter-spacing:.07em; text-transform:uppercase; color:var(--dimmer); margin-right:9px}
 .wk-list.dim .wk-row:not(.on){opacity:.4}
-.wk-row.on{padding-left:18px; background:linear-gradient(90deg, color-mix(in srgb, var(--txt) 5%, transparent), transparent 70%)}
+.wk-row > *{transition:translate .5s var(--ease)}
+.wk-row.on > *{translate:10px 0}
+.wk-row.on{background:linear-gradient(90deg, color-mix(in srgb, var(--txt) 5%, transparent), transparent 70%)}
 .wk-row.on .n{color:var(--txt)}
 .wk-thumb{display:none}
 @media (max-width:900px){
@@ -372,7 +374,7 @@ h1 .thin{font-weight:300; color:var(--dim)}
 .trk li{display:grid; gap:10px; align-content:start; min-width:0}
 .trk li i{position:relative; display:block; height:6px; border-radius:99px; background:color-mix(in srgb, var(--txt) 8%, transparent); overflow:hidden}
 .trk li i::after{content:""; position:absolute; inset:0; border-radius:inherit; background:var(--txt); transform:scaleX(0); transform-origin:left; transition:transform .7s var(--ease) calc(var(--i) * 110ms)}
-.trk li.now i::after{right:auto; width:55%; background:repeating-linear-gradient(-45deg, var(--txt) 0 7px, #A9A9B2 7px 13px); background-size:26px 26px; animation:stripes .9s linear infinite}
+.trk li.now i::after{right:auto; width:55%; background:repeating-linear-gradient(-45deg, var(--txt) 0 7px, #A9A9B2 7px 13px); background-size:26px 26px}
 .job.in .trk li.done i::after, .job.in .trk li.now i::after{transform:scaleX(1)}
 .trk li span{font:500 .64rem/1.4 var(--mono); letter-spacing:.06em; text-transform:uppercase; color:var(--dimmer); overflow-wrap:anywhere}
 .trk li.done span{color:var(--dim)}
@@ -385,7 +387,8 @@ h1 .thin{font-weight:300; color:var(--dim)}
 .ping{display:grid; grid-template-columns:auto minmax(0,1fr) auto auto; gap:16px; align-items:center; padding:18px 20px; border:1px solid var(--line); border-radius:var(--r); background:var(--panel); transition:border-color .3s}
 .ping:hover{border-color:var(--line-hi)}
 .ping .dot{width:9px; height:9px; border-radius:50%; background:var(--dimmer)}
-.ping.up .dot{background:var(--ok); animation:pingok 2.4s infinite}
+.ping.up .dot{background:var(--ok); position:relative}
+.ping.up .dot::after{content:""; position:absolute; inset:0; border-radius:50%; background:inherit; animation:dotring 2.4s ease-out infinite}
 .ping.down .dot{background:var(--bad)}
 .ping b{display:block; font-weight:500}
 .ping span{font:400 .74rem var(--mono); color:var(--dimmer); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; display:block}
@@ -820,7 +823,7 @@ html.lite .grain{display:none}
 .meter-label{color:var(--dimmer)}
 .meter-value{text-align:right; color:var(--dim); font-variant-numeric:tabular-nums}
 .meter-track{background:var(--line); height:4px}
-.meter-fill{display:block; height:100%; transition:width 1s var(--ease), background .6s}
+.meter-fill{display:block; width:100%; height:100%; transform-origin:0 50%; transition:transform 1s var(--ease), background .6s}
 .spark{white-space:nowrap; letter-spacing:-.5px; color:var(--accent); font-size:11px; line-height:1; overflow:hidden}
 .theme-switcher{position:relative}
 .theme-button{display:flex; align-items:center; gap:10px; width:100%; height:30px; padding:0 10px; border:1px solid var(--line-hi); background:var(--panel); color:var(--dim); font:11px var(--mono); cursor:pointer; transition:color .2s, border-color .2s, background .2s}
@@ -841,6 +844,29 @@ html.lite .grain{display:none}
 *, *::before, *::after{backdrop-filter:none !important; -webkit-backdrop-filter:none !important}
 .nav{background:color-mix(in srgb, var(--bg) 94%, transparent)}
 .dock{background:color-mix(in srgb, var(--bg) 96%, transparent)}
+
+/* ---------- themes use their accent, not just their background ---------- */
+:root{--rain:var(--txt); --btn:var(--txt); --btn-ink:var(--bg)}
+[data-theme]{--rain:var(--accent); --btn:var(--accent); --btn-ink:var(--bg); --grad:linear-gradient(100deg, var(--accent), var(--accent-2) 50%, var(--accent))}
+[data-theme] ::selection{background:var(--accent); color:var(--bg)}
+[data-theme] :focus-visible{outline-color:var(--accent)}
+[data-theme] h1 .s:not(.gt), [data-theme] h2 .s{color:var(--accent)}
+[data-theme] .eyebrow{color:color-mix(in srgb, var(--accent) 70%, var(--dimmer))}
+[data-theme] .xp li.now::before{background:var(--accent); border-color:var(--accent); box-shadow:0 0 0 4px color-mix(in srgb, var(--accent) 18%, transparent)}
+[data-theme] .mode-pill::before{background:var(--accent)}
+[data-theme] .live-dot, [data-theme] .st.live i{background:var(--accent-2)}
+
+/* ---------- buttons ---------- */
+.btn{position:relative; box-shadow:inset 0 1px 0 color-mix(in srgb, var(--txt) 7%, transparent)}
+.btn svg{transition:translate .35s var(--ease)}
+.btn:hover svg{translate:2px 0}
+.btn:not(.solid):hover{background:var(--panel-2); color:var(--txt); border-color:color-mix(in srgb, var(--btn) 70%, transparent); transform:translateY(-1px)}
+.btn.solid{background:var(--btn); color:var(--btn-ink); border-color:var(--btn); box-shadow:inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent), 0 8px 26px -12px color-mix(in srgb, var(--btn) 70%, transparent)}
+.btn.solid:hover{background:color-mix(in srgb, var(--btn) 86%, var(--txt)); border-color:color-mix(in srgb, var(--btn) 86%, var(--txt)); color:var(--btn-ink); transform:translateY(-1px); box-shadow:inset 0 1px 0 color-mix(in srgb, #fff 40%, transparent), 0 12px 30px -12px color-mix(in srgb, var(--btn) 85%, transparent)}
+.btn:active{transform:translateY(0) scale(.98); transition-duration:.1s}
+.ib{transition:color .25s, border-color .25s, background .25s, transform .25s var(--ease)}
+.ib:hover{transform:translateY(-1px)}
+.ib:active{transform:scale(.95)}
 </style>
 </head>
 <body>
@@ -937,10 +963,10 @@ html.lite .grain{display:none}
   <canvas class="xp-map" id="xpMap" aria-hidden="true"></canvas>
   <div class="wrap">
     <p class="eyebrow n rv">Experience</p>
-    <h2 class="rv">Where I’ve <em class="s">worked.</em></h2>
-    <p class="lede rv d1">Internships, freelance work and campus roles: the lab platforms on the technical side, and the design, video and creative teams on the other.</p>
+    <h2 class="rv">Where I’m <em class="s">working.</em></h2>
+    <p class="lede rv d1">Right now: the platforms two research labs run on at Assam University, web design at Vectr, and coordinating at IIEC, VIT-AP.</p>
     <ol class="xp" id="xpList"></ol>
-    <ul class="xp-tags rv" aria-label="Tools across these roles"><li>JavaScript</li><li>Supabase</li><li>Cloudflare</li><li>Figma</li><li>After Effects</li><li>Premiere Pro</li><li>Photoshop</li><li>Project management</li><li>Pitch decks</li></ul>
+    <ul class="xp-tags rv" aria-label="Tools across these roles"><li>JavaScript</li><li>Supabase</li><li>Cloudflare</li><li>Figma</li><li>Web design</li><li>Project management</li></ul>
   </div>
 </section>
 
@@ -1340,7 +1366,7 @@ $('#cmdOpen').textContent = CK; document.querySelectorAll('.ck').forEach(k => k.
     cv.width = w * dpr; cv.height = h * dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
     ctx.font = '13px "Geist Mono", monospace'; cols = Math.ceil(w / size);
     sheet.width = chars.length * size; sheet.height = size; const sc = sheet.getContext('2d');   // every glyph drawn once; frames copy them
-    ink = getComputedStyle(document.documentElement).getPropertyValue('--txt').trim() || '#fff';
+    ink = getComputedStyle(document.documentElement).getPropertyValue('--rain').trim() || '#fff';
     sc.font = ctx.font; sc.fillStyle = sc.shadowColor = ink; sc.shadowBlur = 10;          // glow baked into the sheet: free per frame
     [...chars].forEach((c, i) => { sc.fillText(c, i * size + 2, size - 5); sc.fillText(c, i * size + 2, size - 5); });
     drops = Array.from({length:cols}, () => ({y:Math.random() * h / size, speed:.35 + Math.random() * .9, tail:7 + Math.random() * 13|0}));
@@ -1370,7 +1396,7 @@ $('#cmdOpen').textContent = CK; document.querySelectorAll('.ck').forEach(k => k.
     last = now;
   };
   let drawn = 0;
-  const frame = now => { if (!run || reduce) return; if (now - drawn > 32 && now - lastScroll > 140){ drawn = now; draw(now); } raf = requestAnimationFrame(frame); };
+  const frame = now => { if (!run || reduce) return; if (now - drawn > 32){ drawn = now; draw(now); } raf = requestAnimationFrame(frame); };
   new ResizeObserver(resize).observe(cv);
   document.fonts?.ready.then(() => resize(true));              // redraw the glyph sheet once Geist Mono has loaded
   addEventListener('themechange', () => resize(true));
@@ -2480,9 +2506,9 @@ const XP = [
   {d:'Sep 2025 — Sep 2026', t:'Creative Team Lead', o:'Team Next Nexus, VIT-AP', ty:'Campus'},
   {d:'Aug 2025 — Jan 2026', t:'Co-Lead, Creative Team', o:'Entrepreneurship Club, VIT-AP', ty:'Campus'},
   {d:'Mar 2025 — Aug 2025', t:'Video Editor', o:'Netts Mobility', ty:'Internship', p:'Remote video editing for a Bengaluru company.'},
-  {d:'Feb 2025 — Dec 2026', t:'Web Designer', o:'Vectr', ty:'Internship', p:'Web design, based in Vijayawada.'}
+  {d:'Feb 2025 — Dec 2026', now:1, t:'Web Designer', o:'Vectr', ty:'Internship', p:'Web design, based in Vijayawada.'}
 ];
-$('#xpList').innerHTML = XP.map((x, i) => `<li class="rv${x.now ? ' now' : ''}${i % 3 ? ' d' + (i % 3) : ''}"><time>${x.d}</time><h3>${x.t} <span>· ${x.o}</span><span class="ty">${x.ty}</span></h3>${x.p ? `<p>${x.p}</p>` : ''}</li>`).join('');
+$('#xpList').innerHTML = XP.filter(x => x.now).map((x, i) => `<li class="rv${x.now ? ' now' : ''}${i % 3 ? ' d' + (i % 3) : ''}"><time>${x.d}</time><h3>${x.t} <span>· ${x.o}</span><span class="ty">${x.ty}</span></h3>${x.p ? `<p>${x.p}</p>` : ''}</li>`).join('');
 watch();
 /* topographic backdrop behind the timeline: the shader from umxng.xyz (fbm height field, iso-lines antialiased with fwidth,
    a hill that rises under the pointer, a heat band climbing the elevations, survey crosshairs, slow drift and scroll parallax).
@@ -2511,6 +2537,12 @@ watch();
         for (int i = 0; i < 4; i++) { sum += amp * noise(p); p = turn * p; amp *= .5; }
         return sum;
       }
+      float fbm3(vec2 p){   // the warp field: its 4th octave added 1/16 amplitude, invisible after warping
+        float sum = 0., amp = .5;
+        mat2 turn = mat2(1.6, 1.2, -1.2, 1.6);
+        for (int i = 0; i < 3; i++) { sum += amp * noise(p); p = turn * p; amp *= .5; }
+        return sum;
+      }
       float isoline(float v, float width){
         float d = (.5 - abs(fract(v) - .5)) / max(fwidth(v), 1e-4);
         return 1. - smoothstep(width * .5 - .5, width * .5 + .5, d);
@@ -2520,7 +2552,7 @@ watch();
         vec2 view = uResolution / uPixelRatio;
         vec2 screen = (css - .5 * view) / view.y;
         vec2 world = (screen - vec2(0., -uScroll * .33 / view.y)) * 2.2 + vec2(uTime * .011, uTime * .004);
-        vec2 warp = vec2(fbm(world * .6 + uTime * .018), fbm(world * .6 + vec2(5.2, 1.3) - uTime * .014));
+        vec2 warp = vec2(fbm3(world * .6 + uTime * .018), fbm3(world * .6 + vec2(5.2, 1.3) - uTime * .014));
         float height = fbm(world + warp * .95);
         vec2 pointer = uPointer * vec2(.5 * view.x / view.y, .5);
         float near = exp(-dot(screen - pointer, screen - pointer) * 34.) * uHill;
@@ -2555,7 +2587,7 @@ watch();
   const coarse = matchMedia('(pointer:coarse)').matches;
   const b = {x:0, y:0, tx:0, ty:0, inside:false, hill:0}, x = {opacity:0, scroll:0};
   let k = 0, P = 0, S = 1, raf = 0, on = false, first = true; const t0 = performance.now();
-  const size = () => { k = cv.clientWidth; P = cv.clientHeight; S = Math.min(devicePixelRatio || 1, 1.25); /* fwidth keeps lines smooth; full retina cost halved scroll fps */ cv.width = k * S; cv.height = P * S; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.uResolution, k * S, P * S); };
+  const size = () => { k = cv.clientWidth; P = cv.clientHeight; S = Math.min(devicePixelRatio || 1, scale); /* fwidth keeps lines smooth at 1x; full retina cost halved scroll fps */ cv.width = k * S; cv.height = P * S; gl.viewport(0, 0, cv.width, cv.height); gl.uniform2f(U.uResolution, k * S, P * S); };
   const frame = now => {
     const t = reduce ? 30 : (now - t0) / 1000;
     x.opacity += (.65 - x.opacity) * (reduce ? 1 : .03);
@@ -2565,8 +2597,14 @@ watch();
     gl.uniform2f(U.uPointer, b.x, b.y); gl.uniform1f(U.uHill, b.hill);
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT); gl.drawArrays(gl.TRIANGLES, 0, 3);
   };
-  let drawn = 0;
-  const loop = now => { raf = 0; if (!on) return; if (now - drawn > 30 && now - lastScroll > 140){ drawn = now; frame(now); } if (!reduce) raf = requestAnimationFrame(loop); };
+  let drawn = 0, prev = 0, slow = 0, scale = 1;
+  const loop = now => {
+    raf = 0; if (!on) return;
+    if (prev && now - prev > 26){ if (++slow > 40 && scale > .7){ scale = .7; size(); } } else slow = Math.max(0, slow - .2);   // a device that keeps dropping frames gets a lighter map
+    prev = now;
+    if (now - drawn > 30){ drawn = now; frame(now); }
+    if (!reduce) raf = requestAnimationFrame(loop);
+  };
   const kick = () => { if (on && !raf) raf = requestAnimationFrame(loop); };
   addEventListener('pointermove', e => { b.tx = e.clientX / innerWidth * 2 - 1; b.ty = -(e.clientY / innerHeight * 2 - 1); if (!b.inside){ b.x = b.tx; b.y = b.ty; b.inside = true; } }, {passive:true});
   document.documentElement.addEventListener('pointerleave', () => { b.inside = false; });
@@ -2611,11 +2649,11 @@ watch();
   const box = $('#meters'), bars = '▁▂▃▄▅▆▇█';
   const walk = (v, d, lo, hi) => Math.min(hi, Math.max(lo, v + (Math.random() - .5) * d));
   let cpu = [34, 52, 21, 63], mem = 41, tok = Array.from({length:20}, (_, i) => 140 + 37 * i % 70);
-  const meter = (l, p) => `<div class="meter"><span class="meter-label">${l}</span><span class="meter-track"><span class="meter-fill" style="width:${p}%;background:${p > 75 ? 'var(--bad)' : p > 50 ? 'var(--warn)' : 'var(--ok)'}"></span></span><span class="meter-value">${Math.round(p)}%</span></div>`;
+  const meter = (l, p) => `<div class="meter"><span class="meter-label">${l}</span><span class="meter-track"><span class="meter-fill" style="transform:scaleX(${p / 100});background:${p > 75 ? 'var(--bad)' : p > 50 ? 'var(--warn)' : 'var(--ok)'}"></span></span><span class="meter-value">${Math.round(p)}%</span></div>`;
   box.insertAdjacentHTML('beforeend', cpu.map((p, i) => meter('cpu' + i, p)).join('') + meter('mem', mem) + '<div class="spark-row"><span class="meter-label">tok/s</span><span class="spark"></span><span class="meter-value"></span></div>');
   const fills = box.querySelectorAll('.meter-fill'), vals = box.querySelectorAll('.meter .meter-value'), spark = box.querySelector('.spark'), sv = box.querySelector('.spark-row .meter-value');
   const draw = () => {
-    [...cpu, mem].forEach((p, i) => { fills[i].style.width = p + '%'; fills[i].style.background = p > 75 ? 'var(--bad)' : p > 50 ? 'var(--warn)' : 'var(--ok)'; vals[i].textContent = Math.round(p) + '%'; });
+    [...cpu, mem].forEach((p, i) => { fills[i].style.transform = `scaleX(${p / 100})`; fills[i].style.background = p > 75 ? 'var(--bad)' : p > 50 ? 'var(--warn)' : 'var(--ok)'; vals[i].textContent = Math.round(p) + '%'; });
     spark.textContent = tok.map(v => bars[Math.round((v - 80) / 180 * 7)]).join(''); sv.textContent = Math.round(tok[tok.length - 1]);
   };
   draw();
